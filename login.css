@@ -1,0 +1,190 @@
+:root {
+  --bg: linear-gradient(135deg, #1e3c72 0%, #011536 50%, #1159ab 100%);
+  --card: rgba(63, 197, 202, 0.04);
+  --accent: rgb(72, 160, 254);
+  --text: #fff;
+  --input-bg: #0e1a2b;
+  --input-border: rgba(255,255,255,0.1);
+}
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Montserrat', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+}
+
+/* === CONTENEDOR === */
+.login-container {
+  width: 100%;
+  max-width: 420px;
+  padding: 20px;
+  animation: fadeIn 0.8s ease forwards;
+}
+
+.login-box {
+  background: rgba(20,20,20,0.85);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 40px 30px;
+  text-align: center;
+  box-shadow: 0 0 25px rgb(72, 112, 254);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* === TITULO === */
+.login-box h1 {
+  color: var(--accent);
+  font-size: 28px;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.login-box p {
+  color: #aaa;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+.login-logo {
+  width: 120px;
+  height: auto;
+  margin-bottom: 15px;
+  border-radius: 50%; /* Si quieres que sea redonda */
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+/* === INPUTS === */
+.input-box {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.input-box input {
+  width: 100%;
+  padding: 12px 45px 12px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--input-border);
+  background: var(--input-bg);
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+}
+
+.input-box i {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--accent);
+}
+
+/* === BOTÓN === */
+.btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: rgb(72, 112, 254);
+  transform: scale(1.03);
+}
+
+/* === LINKS === */
+.forgot {
+  display: block;
+  color: #aaa;
+  font-size: 13px;
+  margin-top: 15px;
+  text-decoration: none;
+}
+
+.forgot:hover {
+  color: var(--accent);
+}
+
+/* === DIVISOR === */
+hr {
+  margin: 25px 0;
+  border: none;
+  height: 1px;
+  background: rgba(255,255,255,0.1);
+}
+
+/* === REDES SOCIALES === */
+.social-login {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.social-btn {
+  width: 40px;
+  height: 40px;
+  background: #111;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255,255,255,0.1);
+  color: white;
+  transition: 0.3s;
+}
+
+.social-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-3px);
+}
+
+/* === ANIMACIÓN DE ENTRADA === */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* === OVERLAY DE CARGA === */
+.loading-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(6px);
+  z-index: 9999;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 18px;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid rgba(255,255,255,0.3);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 15px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
